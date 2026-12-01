@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบงานออนไลน์ บทที่ 1 (สัปดาห์ที่ 1) | 713221-167 มหาวิทยาลัยศิลปากร</title>
+  <meta name="description" content="ใบกิจกรรมและแบบทดสอบหลังเรียน บทที่ 1 รายวิชา 713221-167 การพัฒนาบุคลิกภาพและการพูดในที่สาธารณะ มหาวิทยาลัยศิลปากร" />
+
+  <!-- Google Fonts: Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              green: '#14532d',
+              deep: '#1b4332',
+              light: '#f0f5f2',
+              gold: '#b4832c',
+              goldLight: '#fbf7ee',
+              bg: '#f7f6f2',
+              border: '#e2e0d8',
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      font-size: 16px;
+    }
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #f7f6f2;
+      color: #1f2937;
+      line-height: 1.7;
+    }
+    /* Smooth fade for step panels */
+    .step-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Highlight missing required field */
+    .field-error {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15) !important;
+      background-color: #fef2f2 !important;
+    }
+    /* Likert pill button states */
+    .likert-pill {
+      transition: all 0.15s ease;
+    }
+    .likert-pill.selected {
+      background-color: #14532d;
+      color: #ffffff;
+      border-color: #14532d;
+      font-weight: 700;
+    }
+    /* Print Stylesheet: Expand all 4 steps cleanly on A4 paper */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 15mm 16mm;
+    }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+        line-height: 1.55 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .step-panel {
+        display: block !important;
+        animation: none !important;
+        margin-bottom: 18px !important;
+        page-break-inside: avoid;
+      }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background-color: #ffffff !important;
+        padding: 12px 14px !important;
+        margin-bottom: 12px !important;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+      textarea, input[type="text"], input[type="url"] {
+        border: 1px solid #94a3b8 !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      details {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-su-green selection:text-white pb-12">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-su-border shadow-sm no-print">
+    <div class="max-w-4xl mx-auto px-4 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Course Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-su-green text-white flex items-center justify-center font-bold text-sm shrink-0">
+            SU
+          </div>
+          <div class="leading-tight truncate">
+            <div class="font-bold text-su-deep text-sm sm:text-base truncate">713221-167 ใบงานบทที่ 1 (สัปดาห์ที่ 1)</div>
+            <div class="text-xs text-slate-500 truncate">การพัฒนาบุคลิกภาพและการพูดในที่สาธารณะ</div>
+          </div>
+        </div>
+
+        <!-- Utility Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Font Size Controls -->
+          <div class="inline-flex items-center border border-su-border rounded-lg bg-su-bg p-0.5" role="group" aria-label="ปรับขนาดตัวอักษร">
+            <button type="button" onclick="adjustFontSize(-1)" class="px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-white rounded-md transition-colors" title="ลดขนาดตัวอักษร">ก-</button>
+            <button type="button" onclick="adjustFontSize(1)" class="px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-white rounded-md transition-colors" title="เพิ่มขนาดตัวอักษร">ก+</button>
+          </div>
+
+          <!-- Status Check Button -->
+          <button type="button" onclick="openStatusModal()" class="px-2.5 py-1.5 rounded-lg border border-su-green text-su-green hover:bg-su-light text-xs font-semibold transition-colors">
+            ตรวจสอบสถานะส่งงาน
+          </button>
+
+          <!-- Print / PDF Button -->
+          <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+            พิมพ์ / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Completion Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="overall-progress-bar" class="h-full bg-su-green rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="overall-progress-text" class="text-xs font-bold text-su-deep shrink-0 tabular-nums">ความคืบหน้า 0%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- Course Editorial Banner -->
+    <section class="bg-white rounded-xl border border-su-border p-5 sm:p-6 shadow-sm print-card">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-su-light text-su-green border border-su-green/20 text-xs font-bold">ภาคการศึกษาที่ 2 ปีการศึกษา 2569</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-su-goldLight text-su-gold border border-su-gold/30 text-xs font-bold">วันที่ 2 ธันวาคม 2569</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold text-su-deep leading-snug">
+        ใบกิจกรรมและแบบทดสอบหลังเรียน บทที่ 1 (สัปดาห์ที่ 1)
+      </h1>
+      <p class="text-sm text-slate-600 mt-1">
+        รายวิชา <strong>713221-167 การพัฒนาบุคลิกภาพและการพูดในที่สาธารณะ</strong> หน่วยกิต 3 (2-3-4)
+      </p>
+      <div class="mt-3 pt-3 border-t border-su-border grid sm:grid-cols-2 gap-1.5 text-xs sm:text-sm text-slate-600">
+        <div><strong>อาจารย์ผู้สอน:</strong> อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์</div>
+        <div><strong>สถานที่เรียน:</strong> ห้องเรียน 2205 อาคารเรียนรวม 2 มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี</div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. STUDENT INFORMATION CARD ==================== -->
+    <section id="student-info-card" class="bg-white rounded-xl border border-su-border p-5 shadow-sm print-card">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-base sm:text-lg font-bold text-su-deep flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-su-gold inline-block"></span>
+          ข้อมูลนักศึกษา <span class="text-xs font-normal text-rose-600">(จำเป็นต้องกรอกก่อนส่งงาน)</span>
+        </h2>
+        <div class="flex items-center gap-2 no-print">
+          <span id="autosave-status" class="text-xs text-su-green bg-su-light px-2.5 py-1 rounded-full border border-su-green/20">
+            บันทึกฉบับร่างอัตโนมัติในเครื่องแล้ว
+          </span>
+          <button type="button" onclick="openResetModal()" class="text-xs text-rose-600 hover:underline font-semibold px-1.5 py-1">
+            ล้างคำตอบ
+          </button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3.5">
+        <div>
+          <label for="studentId" class="block text-xs font-bold text-slate-700 mb-1">รหัสนักศึกษา <span class="text-rose-600">*</span></label>
+          <input id="studentId" type="text" inputmode="numeric" placeholder="เช่น 680710001"
+            class="w-full px-3 py-2 rounded-lg border border-su-border bg-su-bg/40 text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+        </div>
+        <div>
+          <label for="studentName" class="block text-xs font-bold text-slate-700 mb-1">ชื่อ–สกุล <span class="text-rose-600">*</span></label>
+          <input id="studentName" type="text" placeholder="เช่น นางสาวสมใจ ใจดี"
+            class="w-full px-3 py-2 rounded-lg border border-su-border bg-su-bg/40 text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+        </div>
+        <div>
+          <label for="studentGroup" class="block text-xs font-bold text-slate-700 mb-1">กลุ่มเรียน / ชั้นปี</label>
+          <input id="studentGroup" type="text" value="ชั้นปีที่ 2 สาขาวิชาส่งเสริมการเกษตร"
+            class="w-full px-3 py-2 rounded-lg border border-su-border bg-su-bg/40 text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 4-STEP TAB NAVIGATION ==================== -->
+    <nav class="bg-white rounded-xl border border-su-border p-1.5 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-1.5 no-print" aria-label="ขั้นตอนการทำใบงาน">
+      <button type="button" onclick="goToStep(1)" data-step-tab="1" class="step-tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-left sm:text-center transition-all">
+        <span class="block text-[11px] opacity-80">ขั้นตอนที่ 1</span>
+        ใบกิจกรรม 1.1
+      </button>
+      <button type="button" onclick="goToStep(2)" data-step-tab="2" class="step-tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-left sm:text-center transition-all">
+        <span class="block text-[11px] opacity-80">ขั้นตอนที่ 2</span>
+        พูด 60 วิ & วิดีโอ
+      </button>
+      <button type="button" onclick="goToStep(3)" data-step-tab="3" class="step-tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-left sm:text-center transition-all">
+        <span class="block text-[11px] opacity-80">ขั้นตอนที่ 3</span>
+        แผนพัฒนา (IDP)
+      </button>
+      <button type="button" onclick="goToStep(4)" data-step-tab="4" class="step-tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-left sm:text-center transition-all">
+        <span class="block text-[11px] opacity-80">ขั้นตอนที่ 4</span>
+        Post-test & ส่งงาน
+      </button>
+    </nav>
+
+    <!-- ==================== STEP 1: ใบกิจกรรมที่ 1.1 ==================== -->
+    <section id="step-1" class="step-panel space-y-4">
+      <div class="bg-white rounded-xl border border-su-border p-5 sm:p-6 shadow-sm print-card">
+        <div class="border-b border-su-border pb-3 mb-4">
+          <span class="text-xs font-bold text-su-gold uppercase tracking-wider">Step 1 • ใบกิจกรรมที่ 1.1</span>
+          <h2 class="text-lg sm:text-xl font-bold text-su-deep mt-0.5">
+            แบบประเมินตนเองก่อนเรียนด้านความวิตกกังวลและความพร้อมในการสื่อสาร
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            (ประยุกต์จาก McCroskey, 1982) โปรดเลือกระดับความคิดเห็นที่ตรงกับความรู้สึกของนักศึกษามากที่สุดในปัจจุบัน (ไม่มีคำตอบถูกหรือผิด และไม่นำไปหักคะแนนรายวิชา)
+            <br /><strong>เกณฑ์:</strong> 1 = น้อยที่สุด &nbsp;|&nbsp; 2 = น้อย &nbsp;|&nbsp; 3 = ปานกลาง &nbsp;|&nbsp; 4 = มาก &nbsp;|&nbsp; 5 = มากที่สุด
+          </p>
+        </div>
+
+        <!-- 10 Likert Items Container -->
+        <div id="ca-items-container" class="space-y-3"></div>
+
+        <!-- Live Score & Interpretation Box -->
+        <div class="mt-6 p-4 sm:p-5 rounded-xl bg-su-light border border-su-green/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="font-bold text-su-deep text-sm sm:text-base">ผลการประเมินความวิตกกังวลในการสื่อสาร (อัตโนมัติ)</h3>
+            <span id="ca-score-badge" class="px-3 py-1 rounded-full bg-white border border-su-green/30 text-sm font-bold text-su-deep">
+              ตอบแล้ว 0 / 10 ข้อ
+            </span>
+          </div>
+          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-su-border mb-2.5">
+            <div id="ca-score-bar" class="h-full bg-su-green transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="ca-interpretation" class="text-sm font-semibold text-slate-700">
+            กรุณาตอบแบบประเมินให้ครบทั้ง 10 ข้อ เพื่อดูคะแนนรวม (10–50 คะแนน) และคำแปลผล
+          </p>
+          <p class="text-xs text-slate-500 mt-1">
+            * ระบบคำนวณคะแนนข้อ 1–5 ตามจริง และกลับคะแนนข้อ 6–10 (6 - คะแนนที่เลือก) โดยอัตโนมัติ
+          </p>
+        </div>
+
+        <!-- Step Navigation -->
+        <div class="mt-6 pt-4 border-t border-su-border flex justify-end no-print">
+          <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold transition-colors">
+            ถัดไป: ใบกิจกรรม 1.2 (พูด 60 วินาที) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: ใบกิจกรรมที่ 1.2 & วิดีโอ ==================== -->
+    <section id="step-2" class="step-panel hidden space-y-4 print-break">
+      <div class="bg-white rounded-xl border border-su-border p-5 sm:p-6 shadow-sm print-card space-y-6">
+        <div class="border-b border-su-border pb-3">
+          <span class="text-xs font-bold text-su-gold uppercase tracking-wider">Step 2 • ใบกิจกรรมที่ 1.2</span>
+          <h2 class="text-lg sm:text-xl font-bold text-su-deep mt-0.5">
+            ปฏิบัติการพูดพื้นฐาน “60 วินาที สู่การเป็นนักส่งเสริมการเกษตรมืออาชีพ”
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            เตรียมโครงร่างบทพูดความยาว <strong>60 วินาที</strong> (ไม่เกิน 1 นาที 15 วินาที) ครอบคลุม 3 ประเด็นสำคัญ ฝึกซ้อมด้วยตัวจับเวลาด้านล่าง แล้วอัดคลิปวิดีโอแนบส่งเข้าสู่ระบบ
+          </p>
+          <ol class="mt-2.5 pl-5 list-decimal text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>การทักทาย แนะนำชื่อ–สกุล และความสนใจหรือความถนัดด้านการเกษตรของตนเอง (ประมาณ 15 วินาที)</li>
+            <li>ประเด็นความรู้ด้านการเกษตร 1 เรื่องที่อยากสื่อสารหรือถ่ายทอดแก่เกษตรกรในอนาคต พร้อมเหตุผลสั้น ๆ (ประมาณ 30 วินาที)</li>
+            <li>สิ่งที่อยากพัฒนาตนเองมากที่สุดในรายวิชานี้ และกล่าวปิดอย่างสุภาพ (ประมาณ 15 วินาที)</li>
+          </ol>
+        </div>
+
+        <!-- Interactive 60-Second Practice Timer -->
+        <div class="rounded-xl border border-su-border bg-su-bg p-4 sm:p-5 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-su-deep text-sm sm:text-base">ตัวจับเวลาฝึกพูด 60 วินาที (Practice Timer)</h3>
+            <span id="timer-stage-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-su-light text-su-green border border-su-green/20">
+              พร้อมเริ่มฝึกพูด (0–15 วิ: เปิดเรื่องและแนะนำตัว)
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="text-center sm:text-left">
+              <div id="timer-display" class="text-4xl font-bold text-su-deep tabular-nums">00:00</div>
+              <div class="text-xs text-slate-500">เป้าหมาย 01:00 (สูงสุด 01:15)</div>
+            </div>
+
+            <div class="flex-1 space-y-2">
+              <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-su-border">
+                <div id="timer-progress" class="h-full bg-su-green transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <span>0 วิ</span>
+                <span>15 วิ (แนะนำตัว)</span>
+                <span>45 วิ (สาระเกษตร)</span>
+                <span>60 วิ (ปิด)</span>
+                <span>75 วิ</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="timer-start-btn" onclick="togglePracticeTimer()" class="px-4 py-2 rounded-lg bg-su-green hover:bg-su-deep text-white text-xs sm:text-sm font-bold transition-colors">
+                เริ่มจับเวลา
+              </button>
+              <button type="button" onclick="resetPracticeTimer()" class="px-3 py-2 rounded-lg bg-white border border-su-border hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition-colors">
+                รีเซ็ต
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Keyword Outline Textareas -->
+        <div class="space-y-4">
+          <h3 class="font-bold text-su-deep text-base">โครงร่างบทพูด (Key Words — ไม่จำเป็นต้องเขียนเต็มทุกคำ)</h3>
+
+          <div>
+            <label for="outline1" class="block text-sm font-bold text-slate-800 mb-1">
+              ส่วนที่ 1: ทักทายและแนะนำตัว (0–15 วินาที) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="outline1" rows="2" placeholder="ระบุคำทักทาย ชื่อ-สกุล และความสนใจด้านการเกษตรของคุณ..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+
+          <div>
+            <label for="outline2" class="block text-sm font-bold text-slate-800 mb-1">
+              ส่วนที่ 2: แนวคิดด้านการเกษตรที่อยากถ่ายทอดพร้อมเหตุผล (15–45 วินาที) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="outline2" rows="3" placeholder="ระบุประเด็นความรู้ด้านการเกษตร 1 เรื่องที่อยากถ่ายทอดให้เกษตรกร และเหตุผลว่าทำไมจึงสำคัญ..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+
+          <div>
+            <label for="outline3" class="block text-sm font-bold text-slate-800 mb-1">
+              ส่วนที่ 3: เป้าหมายพัฒนาตนเองและกล่าวปิด (45–60 วินาที) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="outline3" rows="2" placeholder="ระบุทักษะที่อยากพัฒนาในวิชานี้มากที่สุด และประโยคกล่าวขอบคุณปิดท้าย..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+        </div>
+
+        <!-- Video Upload Section (Google Drive: katayateacher@gmail.com) -->
+        <div id="video-upload-section" class="rounded-xl border-2 border-dashed border-su-green/40 bg-su-light/50 p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="font-bold text-su-deep text-base">แนบไฟล์วิดีโอการพูด 60 วินาที <span class="text-rose-600">*</span></h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              ระบบจะอัปโหลดวิดีโอตรงเข้าสู่ <strong>Google Drive ของอาจารย์ (katayateacher@gmail.com)</strong> พร้อมตั้งชื่อไฟล์ตามรหัสนักศึกษาโดยอัตโนมัติ
+            </p>
+            <div class="mt-2 p-2.5 rounded-lg bg-su-goldLight border border-su-gold/30 text-xs text-slate-700">
+              <strong>คำแนะนำ:</strong> แนะนำให้ตั้งค่ากล้องความละเอียด <strong>720p</strong> ความยาวประมาณ 60 วินาที (ขนาดไฟล์ไม่เกิน <strong>25 MB</strong>) เพื่อให้อัปโหลดตรงเข้า Google Drive ได้รวดเร็วและเสถียร
+            </div>
+          </div>
+
+          <!-- Drag & Drop / File Picker -->
+          <div id="video-dropzone" class="bg-white rounded-xl border border-su-border p-5 text-center cursor-pointer hover:border-su-green transition-colors no-print"
+               onclick="document.getElementById('videoFileInput').click()">
+            <input id="videoFileInput" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" class="hidden" onchange="handleVideoSelect(event)" />
+            <div class="text-sm font-bold text-su-deep">คลิกเพื่อเลือกไฟล์วิดีโอ หรือลากไฟล์มาวางที่นี่</div>
+            <div class="text-xs text-slate-500 mt-1">รองรับไฟล์ .mp4, .mov, .webm (ขนาดแนะนำไม่เกิน 25 MB)</div>
+          </div>
+
+          <!-- Video Preview Container -->
+          <div id="video-preview-box" class="hidden bg-white rounded-xl border border-su-border p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm">
+                <span class="font-bold text-su-deep">ไฟล์ที่เลือก:</span>
+                <span id="video-filename" class="text-slate-700 break-all"></span>
+                <span id="video-filesize" class="ml-1.5 px-2 py-0.5 rounded-full bg-su-light text-su-green font-bold text-xs"></span>
+              </div>
+              <button type="button" onclick="removeVideoFile()" class="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-semibold no-print">
+                ลบ / เปลี่ยนวิดีโอ
+              </button>
+            </div>
+
+            <!-- Amber Warning if > 25 MB -->
+            <div id="video-size-warning" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs text-amber-900">
+              <strong>ไฟล์มีขนาดใหญ่กว่า 25 MB:</strong> การอัปโหลดตรงผ่านเบราว์เซอร์อาจไม่เสถียร แนะนำให้บีบอัดวิดีโอให้เล็กลง (720p) หรืออัปโหลดวิดีโอลง Google Drive / YouTube ของตนเอง (ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์ดูได้") แล้วนำลิงก์มาวางในช่องสำรองด้านล่างแทนครับ
+            </div>
+
+            <video id="video-preview-player" controls class="w-full max-h-72 rounded-lg bg-black no-print"></video>
+          </div>
+
+          <!-- Optional Backup Video URL -->
+          <div>
+            <label for="backupVideoUrl" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+              หรือวางลิงก์วิดีโอสำรองจาก Google Drive / YouTube (กรณีไฟล์ใหญ่เกิน 25 MB)
+            </label>
+            <input id="backupVideoUrl" type="url" placeholder="https://drive.google.com/file/d/... หรือ https://youtu.be/..."
+              class="w-full px-3.5 py-2 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+          </div>
+        </div>
+
+        <!-- Collapsible Rubric (ตารางที่ 1.3) -->
+        <details class="rounded-xl border border-su-border bg-white overflow-hidden">
+          <summary class="px-4 py-3 bg-su-bg font-bold text-sm text-su-deep cursor-pointer select-none hover:bg-su-light transition-colors">
+            เกณฑ์รูบิคประเมินทักษะการพูดพื้นฐานก่อนเรียน (ตารางที่ 1.3) — คลิกเพื่อดูรายละเอียด
+          </summary>
+          <div class="p-4 overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-su-light text-su-deep">
+                  <th class="border border-su-border p-2 text-left w-[24%]">เกณฑ์การประเมิน</th>
+                  <th class="border border-su-border p-2 text-center w-[19%]">อ่อน (1)<br>0–4.9</th>
+                  <th class="border border-su-border p-2 text-center w-[19%]">พอใช้ (2)<br>5.0–6.9</th>
+                  <th class="border border-su-border p-2 text-center w-[19%]">ดี (3)<br>7.0–8.4</th>
+                  <th class="border border-su-border p-2 text-center w-[19%]">ดีมาก (4)<br>8.5–10</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-700">
+                <tr>
+                  <td class="border border-su-border p-2 font-bold">1. บุคลิกภาพ ท่าทาง และการสบตา (CLO1)</td>
+                  <td class="border border-su-border p-2">ยืนไม่นิ่ง หลบสายตาตลอดเวลา แสดงอาการประหม่ามาก</td>
+                  <td class="border border-su-border p-2">ยืนนิ่งได้บางช่วง สบตาผู้ฟังเป็นระยะ ยังมีท่าทางเกร็ง</td>
+                  <td class="border border-su-border p-2">ท่วงท่าสุภาพ สบตาผู้ฟังทั่วถึงโดยรวม สีหน้าเป็นมิตร</td>
+                  <td class="border border-su-border p-2">บุคลิกภาพสง่างาม เป็นธรรมชาติ สบตาและใช้ภาษากายดึงดูดใจ</td>
+                </tr>
+                <tr>
+                  <td class="border border-su-border p-2 font-bold">2. การใช้เสียงและภาษาไทย (CLO1)</td>
+                  <td class="border border-su-border p-2">เสียงเบาเกินไป พูดรัวหรือไม่ชัดเจน ใช้คำไม่เหมาะสม</td>
+                  <td class="border border-su-border p-2">ได้ยินพอประมาณ มีพูดติดขัดหรือคำฟุ่มเฟือยบ้าง</td>
+                  <td class="border border-su-border p-2">เสียงดังฟังชัด ออกเสียงอักขระถูกต้อง ใช้ภาษาสุภาพเหมาะสม</td>
+                  <td class="border border-su-border p-2">น้ำเสียงน่าฟัง มีจังหวะจะโคน ชัดเจน น่าเชื่อถือตลอดการพูด</td>
+                </tr>
+                <tr>
+                  <td class="border border-su-border p-2 font-bold">3. โครงสร้างและสาระสำคัญ (CLO2)</td>
+                  <td class="border border-su-border p-2">พูดไม่ครบ 3 ประเด็น เนื้อหาวกวนจับใจความไม่ได้</td>
+                  <td class="border border-su-border p-2">พูดครบแต่ขาดความเชื่อมโยงหรือรายละเอียดบางส่วน</td>
+                  <td class="border border-su-border p-2">ลำดับเนื้อหาชัดเจน ครบทั้ง 3 ประเด็น เชื่อมโยงการเกษตรได้ดี</td>
+                  <td class="border border-su-border p-2">ลำดับเรื่องโดดเด่น กระชับ ชัดเจน และสะท้อนมุมมองนักส่งเสริมเกษตร</td>
+                </tr>
+                <tr>
+                  <td class="border border-su-border p-2 font-bold">4. ความมั่นใจและการบริหารเวลา (CLO2)</td>
+                  <td class="border border-su-border p-2">หยุดชะงักนาน หรือใช้เวลาต่ำกว่า 30 วินาที หรือเกิน 90 วินาที</td>
+                  <td class="border border-su-border p-2">ควบคุมสถานการณ์ได้พอสมควร เวลาคลาดเคลื่อนเล็กน้อย</td>
+                  <td class="border border-su-border p-2">มีความมั่นใจ พูดต่อเนื่องจบใกล้เคียง 60 วินาที</td>
+                  <td class="border border-su-border p-2">มั่นใจสูง ผ่อนคลาย ควบคุมเวลาได้แม่นยำและจบอย่างประทับใจ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <!-- Step Navigation -->
+        <div class="pt-4 border-t border-su-border flex justify-between gap-2 no-print">
+          <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">
+            ← ย้อนกลับ
+          </button>
+          <button type="button" onclick="goToStep(3)" class="px-5 py-2.5 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold transition-colors">
+            ถัดไป: ใบกิจกรรม 1.3 (IDP) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: ใบกิจกรรมที่ 1.3 (IDP) ==================== -->
+    <section id="step-3" class="step-panel hidden space-y-4 print-break">
+      <div class="bg-white rounded-xl border border-su-border p-5 sm:p-6 shadow-sm print-card space-y-5">
+        <div class="border-b border-su-border pb-3">
+          <span class="text-xs font-bold text-su-gold uppercase tracking-wider">Step 3 • ใบกิจกรรมที่ 1.3</span>
+          <h2 class="text-lg sm:text-xl font-bold text-su-deep mt-0.5">
+            แผนพัฒนาตนเองรายบุคคล (Individual Development Plan: IDP)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            จากผลการประเมินตนเอง (ใบกิจกรรมที่ 1.1) และประสบการณ์จากการฝึกพูด 60 วินาที (ใบกิจกรรมที่ 1.2) ให้นักศึกษาวิเคราะห์และวางแผนพัฒนาตนเองตลอดภาคการศึกษา
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="idpStrengths" class="block text-sm font-bold text-slate-800 mb-1">
+              1. จุดแข็งของฉันที่สังเกตได้วันนี้ (Strengths) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="idpStrengths" rows="3" placeholder="เช่น น้ำเสียงชัดเจน ยิ้มแย้มเป็นมิตร มีความตั้งใจในการเตรียมเนื้อหา..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+
+          <div>
+            <label for="idpImprove" class="block text-sm font-bold text-slate-800 mb-1">
+              2. จุดที่ฉันต้องการปรับปรุงพัฒนา (Areas for Improvement) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="idpImprove" rows="3" placeholder="เช่น ยังตื่นเต้นเวลาสบตาผู้ฟังหลายคน พูดเร็วเกินไปเมื่อประหม่า..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+
+          <div class="p-4 rounded-xl bg-su-bg border border-su-border space-y-3">
+            <div class="text-sm font-bold text-su-deep">
+              3. เป้าหมายพัฒนาตนเองที่วัดผลได้ 2 ข้อ ภายในสัปดาห์ที่ 15 (SMART Goals) <span class="text-rose-600">*</span>
+            </div>
+            <div>
+              <label for="idpGoal1" class="block text-xs font-bold text-slate-700 mb-1">เป้าหมายที่ 1</label>
+              <input id="idpGoal1" type="text" placeholder="เช่น สามารถพูดนำเสนอหน้าชั้นเรียนได้ 3 นาทีโดยไม่ก้มอ่านสคริปต์"
+                class="w-full px-3.5 py-2 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+            </div>
+            <div>
+              <label for="idpGoal2" class="block text-xs font-bold text-slate-700 mb-1">เป้าหมายที่ 2</label>
+              <input id="idpGoal2" type="text" placeholder="เช่น ลดคำพูดติดปากและควบคุมจังหวะการพูดให้ชัดเจนขึ้น"
+                class="w-full px-3.5 py-2 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+            </div>
+          </div>
+
+          <div>
+            <label for="idpAction" class="block text-sm font-bold text-slate-800 mb-1">
+              4. แนวทางฝึกฝนด้วยตนเองนอกห้องเรียน (สัปดาห์ละ 4 ชั่วโมง) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="idpAction" rows="3" placeholder="เช่น ฝึกพูดหน้ากระจกวันละ 15 นาที อัดคลิปดูภาษากายตนเองสัปดาห์ละ 2 ครั้ง..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+        </div>
+
+        <!-- Step Navigation -->
+        <div class="pt-4 border-t border-su-border flex justify-between gap-2 no-print">
+          <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">
+            ← ย้อนกลับ
+          </button>
+          <button type="button" onclick="goToStep(4)" class="px-5 py-2.5 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold transition-colors">
+            ถัดไป: แบบทดสอบหลังเรียน & ส่งงาน →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: แบบทดสอบหลังเรียน & ส่งงาน ==================== -->
+    <section id="step-4" class="step-panel hidden space-y-5 print-break">
+      <div class="bg-white rounded-xl border border-su-border p-5 sm:p-6 shadow-sm print-card space-y-6">
+        <div class="border-b border-su-border pb-3">
+          <span class="text-xs font-bold text-su-gold uppercase tracking-wider">Step 4 • Post-test & Submission</span>
+          <h2 class="text-lg sm:text-xl font-bold text-su-deep mt-0.5">
+            แบบทดสอบหลังเรียนประจำบทที่ 1 (Post-test)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            แบ่งเป็น 2 ตอน ได้แก่ ตอนที่ 1 ปรนัย 8 ข้อ (8 คะแนน) และตอนที่ 2 อัตนัยประยุกต์กรณีศึกษา 2 ข้อ (10 คะแนน) รวม 18 คะแนน
+          </p>
+        </div>
+
+        <!-- Part 1: 8 MCQs -->
+        <div class="space-y-4">
+          <h3 class="font-bold text-su-deep text-base bg-su-light px-3.5 py-2 rounded-lg border border-su-green/20">
+            ตอนที่ 1 แบบทดสอบปรนัย (เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว ข้อละ 1 คะแนน)
+          </h3>
+          <div id="mcq-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Part 2: Case Study & 2 Essays -->
+        <div class="space-y-4 pt-2">
+          <h3 class="font-bold text-su-deep text-base bg-su-light px-3.5 py-2 rounded-lg border border-su-green/20">
+            ตอนที่ 2 แบบทดสอบอัตนัยประยุกต์กรณีศึกษา (ข้อละ 5 คะแนน รวม 10 คะแนน)
+          </h3>
+
+          <div class="p-4 rounded-xl bg-su-goldLight border border-su-gold/40 text-sm text-slate-800 leading-relaxed">
+            <strong>กรณีศึกษา:</strong> นางสาวแพรวา เป็นนักส่งเสริมการเกษตรจบใหม่ ได้รับมอบหมายให้ไปพูดแนะนำเรื่อง “การทำปุ๋ยหมักลดต้นทุน” ให้แก่กลุ่มเกษตรกรผู้ปลูกสับปะรด จำนวน 35 คน ณ ศาลาอเนกประสงค์ของหมู่บ้าน เวลา 13.30 น. ซึ่งเป็นช่วงบ่ายอากาศร้อน นางสาวแพรวารู้สึกประหม่ามาก กลัวว่าจะพูดผิดหรือตอบคำถามเกษตรกรที่มีประสบการณ์มากกว่าไม่ได้
+          </div>
+
+          <div>
+            <label for="q9" class="block text-sm font-bold text-slate-800 mb-1.5">
+              9. จากกรณีศึกษาข้างต้น จงวิเคราะห์องค์ประกอบการพูดในที่สาธารณะอย่างน้อย 4 ประการตามแนวคิดของ Lucas (2020) ที่นางสาวแพรวาต้องคำนึงถึง พร้อมเสนอแนวทางเตรียมความพร้อมอย่างเป็นรูปธรรม (5 คะแนน) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="q9" rows="4" placeholder="พิมพ์คำตอบวิเคราะห์องค์ประกอบอย่างน้อย 4 ประการ พร้อมแนวทางเตรียมความพร้อม..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+
+          <div>
+            <label for="q10" class="block text-sm font-bold text-slate-800 mb-1.5">
+              10. จงเสนอแนวทางเชิงจิตวิทยาและเชิงปฏิบัติอย่างน้อย 3 แนวทาง เพื่อช่วยให้นางสาวแพรวาจัดการความวิตกกังวลในการสื่อสารและสร้างบุคลิกภาพที่น่าเชื่อถือต่อหน้ากลุ่มเกษตรกรได้อย่างเหมาะสม (5 คะแนน) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="q10" rows="4" placeholder="พิมพ์แนวทางเชิงจิตวิทยาและเชิงปฏิบัติอย่างน้อย 3 แนวทาง..."
+              class="w-full px-3.5 py-2.5 rounded-lg border border-su-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green"></textarea>
+          </div>
+        </div>
+
+        <!-- Academic Integrity Pledge -->
+        <div id="pledge-box" class="p-4 rounded-xl bg-su-bg border border-su-border">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input id="integrityPledge" type="checkbox" class="mt-1 w-4 h-4 accent-su-green rounded shrink-0" />
+            <span class="text-sm text-slate-800 font-medium">
+              ข้าพเจ้าขอรับรองว่าคำตอบ แผนพัฒนาตนเอง และคลิปวิดีโอที่แนบส่งนี้ จัดทำและบันทึกด้วยตนเองอย่างซื่อสัตย์ตามหลักจริยธรรมทางวิชาการ <span class="text-rose-600">*</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Submit & Back Buttons -->
+        <div class="pt-4 border-t border-su-border flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 no-print">
+          <button type="button" onclick="goToStep(3)" class="px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">
+            ← ย้อนกลับ
+          </button>
+          <button type="button" id="submit-btn" onclick="handleSubmitWorksheet()"
+            class="px-6 py-3 rounded-xl bg-su-green hover:bg-su-deep text-white text-sm sm:text-base font-bold shadow-md transition-colors">
+            ส่งใบงานและอัปโหลดวิดีโอเข้าสู่ระบบ
+          </button>
+        </div>
+      </div>
+
+      <!-- Submission Receipt Card (Shown after successful submission) -->
+      <div id="receipt-card" class="hidden bg-white rounded-xl border-2 border-su-green p-6 shadow-md space-y-4">
+        <div class="flex items-center gap-3 border-b border-su-border pb-3">
+          <div class="w-10 h-10 rounded-full bg-su-green text-white flex items-center justify-center font-bold text-lg shrink-0">✓</div>
+          <div>
+            <h3 class="text-lg font-bold text-su-deep">หลักฐานการส่งงานสำเร็จ (Submission Receipt)</h3>
+            <p class="text-xs text-slate-500">ระบบได้บันทึกคำตอบและวิดีโอของท่านเข้าสู่ฐานข้อมูลของอาจารย์เรียบร้อยแล้ว</p>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-sm bg-su-light/60 p-4 rounded-lg border border-su-green/20">
+          <div><strong>รหัสนักศึกษา:</strong> <span id="rc-id">-</span></div>
+          <div><strong>ชื่อ–สกุล:</strong> <span id="rc-name">-</span></div>
+          <div><strong>วัน–เวลาที่ส่ง:</strong> <span id="rc-time">-</span></div>
+          <div><strong>รหัสยืนยันการส่ง:</strong> <span id="rc-code" class="font-bold text-su-green">-</span></div>
+          <div class="sm:col-span-2"><strong>สถานะไฟล์วิดีโอ:</strong> <span id="rc-video">-</span></div>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold transition-colors">
+            บันทึกหน้าหลักฐาน / พิมพ์ PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 border-t border-su-border text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-1">
+      <div>รายวิชา 713221-167 การพัฒนาบุคลิกภาพและการพูดในที่สาธารณะ • มหาวิทยาลัยศิลปากร</div>
+      <div>อาจารย์ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์</div>
+    </footer>
+  </main>
+
+  <!-- ==================== MODALS (NO alert() / confirm()) ==================== -->
+
+  <!-- 1. Loading Overlay Modal -->
+  <div id="loading-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-xl space-y-4">
+      <div class="w-12 h-12 mx-auto border-4 border-su-light border-t-su-green rounded-full animate-spin"></div>
+      <h3 class="text-lg font-bold text-su-deep">กำลังส่งคำตอบและอัปโหลดวิดีโอ...</h3>
+      <p class="text-sm text-slate-600">
+        กำลังส่งคำตอบและอัปโหลดวิดีโอเข้า Google Drive ของอาจารย์ อาจใช้เวลา 10–40 วินาที โปรดอย่าปิดหน้าจอนี้
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. Status Check Modal (PDPA-Safe) -->
+  <div id="status-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-su-border pb-2.5">
+        <h3 class="text-base sm:text-lg font-bold text-su-deep">ตรวจสอบสถานะส่งงาน (PDPA-Safe)</h3>
+        <button type="button" onclick="closeStatusModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600">
+        กรอกรหัสนักศึกษาของท่านเพื่อตรวจสอบว่าอาจารย์ได้รับใบงานและวิดีโอแล้วหรือไม่ (ระบบไม่แสดงคะแนนและข้อมูลของผู้อื่น)
+      </p>
+      <div class="flex gap-2">
+        <input id="checkStudentId" type="text" inputmode="numeric" placeholder="กรอกรหัสนักศึกษา"
+          class="flex-1 px-3 py-2 rounded-lg border border-su-border text-sm focus:outline-none focus:ring-2 focus:ring-su-green/30 focus:border-su-green" />
+        <button type="button" onclick="performStatusCheck()" class="px-4 py-2 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold shrink-0">
+          ตรวจสอบ
+        </button>
+      </div>
+      <div id="status-result" class="hidden p-3.5 rounded-xl text-sm border"></div>
+    </div>
+  </div>
+
+  <!-- 3. General Message / Validation / Demo Mode Modal -->
+  <div id="message-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <h3 id="msg-modal-title" class="text-base sm:text-lg font-bold text-su-deep">แจ้งเตือน</h3>
+      <div id="msg-modal-body" class="text-sm text-slate-700 leading-relaxed space-y-2"></div>
+      <div id="msg-modal-actions" class="flex justify-end gap-2 pt-2 border-t border-su-border">
+        <button type="button" onclick="closeMessageModal()" class="px-4 py-2 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold">
+          ตกลง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 class="text-base font-bold text-rose-700">ยืนยันการล้างคำตอบทั้งหมด?</h3>
+      <p class="text-sm text-slate-600">ข้อมูลที่กรอกไว้ในใบงานนี้และฉบับร่างในเครื่องจะถูกลบออกทั้งหมด</p>
+      <div class="flex justify-end gap-2 pt-2 border-t border-su-border">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">ยกเลิก</button>
+        <button type="button" onclick="confirmResetDraft()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">ล้างคำตอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION: วางลิงก์ Web App URL จาก Google Apps Script ของอาจารย์ที่นี่
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const DRAFT_KEY = "su_713221_week1_draft_v1";
+    const MAX_VIDEO_MB = 25;
+
+    // ---------- DATA: STEP 1 (10 Exact CA Items from Document) ----------
+    const caItems = [
+      { id: 1, text: "ฉันรู้สึกตื่นเต้นหรือใจเต้นแรงเมื่อรู้ว่าจะต้องออกไปพูดหน้าชั้นเรียน", reverse: false },
+      { id: 2, text: "ฉันมักกลัวว่าจะลืมเนื้อหาหรือพูดติดขัดขณะพูดต่อหน้าคนจำนวนมาก", reverse: false },
+      { id: 3, text: "ฉันรู้สึกประหม่าเมื่อต้องสบตากับผู้ฟังหลายคนพร้อมกัน", reverse: false },
+      { id: 4, text: "ฉันไม่มั่นใจว่าจะวางมือหรือจัดท่าทางอย่างไรขณะยืนพูดหน้าเวที", reverse: false },
+      { id: 5, text: "ฉันกังวลว่าผู้ฟังจะประเมินหรือวิจารณ์การพูดและบุคลิกภาพของฉันในทางลบ", reverse: false },
+      { id: 6, text: "ฉันรู้สึกกล้าแสดงความคิดเห็นและซักถามเมื่อร่วมอภิปรายในกลุ่มเพื่อน (ข้อกลับคะแนน*)", reverse: true },
+      { id: 7, text: "ฉันสามารถควบคุมระดับเสียงและจังหวะการพูดของตนเองได้ดี (ข้อกลับคะแนน*)", reverse: true },
+      { id: 8, text: "ฉันรู้สึกมั่นใจเมื่อต้องพูดอธิบายความรู้ด้านการเกษตรให้ผู้อื่นฟัง (ข้อกลับคะแนน*)", reverse: true },
+      { id: 9, text: "ฉันสามารถแต่งกายและวางตัวได้เหมาะสมตามกาลเทศะในโอกาสต่าง ๆ (ข้อกลับคะแนน*)", reverse: true },
+      { id: 10, text: "ฉันพร้อมเปิดรับคำแนะนำจากอาจารย์และเพื่อนเพื่อปรับปรุงตนเอง (ข้อกลับคะแนน*)", reverse: true }
+    ];
+
+    // ---------- DATA: STEP 4 (8 Exact MCQs — NO Answer Key in Client) ----------
+    const mcqItems = [
+      {
+        id: 1,
+        q: "1. เหตุผลสำคัญที่สุดที่รายวิชา 713221-167 กำหนดให้ไม่มีการจัดสอบกลางภาคและปลายภาค แต่ใช้การประเมินผลแบบต่อเนื่องคือข้อใด",
+        opts: [
+          { k: "ก", t: "ก. เพื่อลดภาระงานของนักศึกษาชั้นปีที่ 2 ในช่วงสัปดาห์สอบของคณะวิชา" },
+          { k: "ข", t: "ข. เพื่อให้สอดคล้องกับธรรมชาติของรายวิชาทักษะปฏิบัติและหลักการความสอดคล้องเชิงสร้างสรรค์ (Constructive Alignment)" },
+          { k: "ค", t: "ค. เพราะเนื้อหาเกี่ยวกับบุคลิกภาพและการพูดไม่สามารถวัดผลด้วยแบบทดสอบข้อเขียนได้เลย" },
+          { k: "ง", t: "ง. เพื่อให้คะแนนทั้งหมดขึ้นอยู่กับการเข้าชั้นเรียนและจิตพิสัยเพียงอย่างเดียว" }
+        ]
+      },
+      {
+        id: 2,
+        q: "2. ข้อใดต่อไปนี้แสดงถึง “บุคลิกภาพภายใน” (Internal Personality) ของนักส่งเสริมการเกษตรได้ชัดเจนที่สุด",
+        opts: [
+          { k: "ก", t: "ก. การสวมชุดสุภาพและรองเท้าหุ้มส้นเมื่อเข้าพบกลุ่มเกษตรกร" },
+          { k: "ข", t: "ข. การยืนหลังตรง สบตาผู้ฟัง และใช้ไมโครโฟนด้วยท่าทางคล่องแคล่ว" },
+          { k: "ค", t: "ค. ความจริงใจในการรับฟังปัญหาของเกษตรกรและมีความรับผิดชอบต่อคำสัญญา" },
+          { k: "ง", t: "ง. การออกเสียง ร ล ชัดเจนและใช้น้ำเสียงดังฟังชัดในห้องประชุม" }
+        ]
+      },
+      {
+        id: 3,
+        q: "3. นิยามบุคลิกภาพของ Allport (1961) ที่ระบุว่าเป็น “การจัดระเบียบเชิงพลวัต” (Dynamic Organization) สะท้อนแนวคิดสำคัญใดต่อการเรียนรายวิชานี้",
+        opts: [
+          { k: "ก", t: "ก. บุคลิกภาพถูกกำหนดโดยพันธุกรรมตั้งแต่วัยเด็กและเปลี่ยนแปลงได้ยาก" },
+          { k: "ข", t: "ข. บุคลิกภาพเป็นกระบวนการที่ปรับเปลี่ยน เรียนรู้ และพัฒนาให้ดีขึ้นได้ตลอดเวลา" },
+          { k: "ค", t: "ค. บุคลิกภาพที่ดีหมายถึงการเลียนแบบท่าทางของผู้อื่นให้เหมือนกันทุกประการ" },
+          { k: "ง", t: "ง. บุคลิกภาพขึ้นอยู่กับรูปร่างหน้าตาและการแต่งกายภายนอกเป็นสำคัญ" }
+        ]
+      },
+      {
+        id: 4,
+        q: "4. ขณะนักส่งเสริมการเกษตรกำลังบรรยายเรื่องการจัดการดินในศาลาประชาคม มีเสียงรถไถวิ่งผ่านและเกษตรกรหลายคนเริ่มหาวนอน ปัจจัยทั้งสองนี้จัดเป็นองค์ประกอบใดตามกรอบของ Lucas (2020) ตามลำดับ",
+        opts: [
+          { k: "ก", t: "ก. ช่องทาง (Channel) และ สถานการณ์ (Situation)" },
+          { k: "ข", t: "ข. สิ่งรบกวนภายนอก (External Interference) และ ข้อมูลป้อนกลับ (Feedback)" },
+          { k: "ค", t: "ค. ผู้ฟัง (Listener) และ สิ่งรบกวนภายใน (Internal Interference)" },
+          { k: "ง", t: "ง. สาร (Message) และ สถานการณ์ (Situation)" }
+        ]
+      },
+      {
+        id: 5,
+        q: "5. แนวคิดการพูดแบบยึดผู้ฟังเป็นศูนย์กลาง (Audience-Centered Approach) ของ Beebe และ Beebe (2018) ควรปฏิบัติอย่างไรเมื่อต้องถ่ายทอดเทคโนโลยีการเกษตรให้เกษตรกรสูงอายุในชุมชน",
+        opts: [
+          { k: "ก", t: "ก. ใช้คำศัพท์ภาษาอังกฤษและตารางสถิติขั้นสูงเพื่อแสดงความน่าเชื่อถือทางวิชาการ" },
+          { k: "ข", t: "ข. พูดเนื้อหาให้จบเร็วที่สุดตามสไลด์ที่เตรียมมาโดยไม่ต้องเปิดโอกาสให้ซักถาม" },
+          { k: "ค", t: "ค. ปรับภาษาให้เข้าใจง่าย ยกตัวอย่างเชื่อมโยงกับพืชในพื้นที่ และใช้ตัวอักษรขนาดใหญ่ชัดเจน" },
+          { k: "ง", t: "ง. เน้นเล่าประสบการณ์ส่วนตัวของผู้พูดเป็นหลักเพื่อสร้างบรรยากาศที่เป็นกันเอง" }
+        ]
+      },
+      {
+        id: 6,
+        q: "6. นักศึกษาคนหนึ่งสามารถคุยกับเพื่อนสนิทได้อย่างคล่องแคล่วเป็นธรรมชาติ แต่กลับมีอาการมือสั่นและเสียงสั่นทุกครั้งเมื่อต้องออกไปพูดหน้าชั้นเรียน อาการดังกล่าวสอดคล้องกับความวิตกกังวลในการสื่อสารลักษณะใด (McCroskey, 1982)",
+        opts: [
+          { k: "ก", t: "ก. ความวิตกกังวลเชิงลักษณะนิสัย (Trait-like Communication Apprehension)" },
+          { k: "ข", t: "ข. ความวิตกกังวลตามบริบทสถานการณ์ (Context-based Communication Apprehension)" },
+          { k: "ค", t: "ค. การขาดความตระหนักรู้ในตนเอง (Lack of Self-Awareness)" },
+          { k: "ง", t: "ง. ความบกพร่องทางบุคลิกภาพภายนอก (External Personality Deficit)" }
+        ]
+      },
+      {
+        id: 7,
+        q: "7. แนวทางใดสอดคล้องกับแนวคิด “ความตื่นตัวเชิงบวก” (Positive Nervousness) ของ Lucas (2020) มากที่สุด",
+        opts: [
+          { k: "ก", t: "ก. พยายามบังคับตนเองไม่ให้รู้สึกตื่นเต้นเลยก่อนขึ้นพูด หากยังตื่นเต้นแสดงว่าไม่พร้อม" },
+          { k: "ข", t: "ข. ยอมรับความตื่นเต้นว่าเป็นเรื่องธรรมชาติ และเปลี่ยนพลังนั้นให้เป็นการเตรียมตัวและถ่ายทอดอย่างกระตือรือร้น" },
+          { k: "ค", t: "ค. หลีกเลี่ยงการสบตาผู้ฟังโดยก้มอ่านสคริปต์ทุกตัวอักษรเพื่อลดความประหม่า" },
+          { k: "ง", t: "ง. รีบพูดให้จบเร็วกว่ากำหนดครึ่งหนึ่งเพื่อจะได้ลงจากเวทีโดยเร็ว" }
+        ]
+      },
+      {
+        id: 8,
+        q: "8. เหตุใดในสัปดาห์ที่ 1 ผู้สอนจึงให้นักศึกษาทำแบบประเมินตนเอง พูดปฏิบัติ 60 วินาที และเขียนแผนพัฒนาตนเอง (IDP) ก่อนเข้าสู่เนื้อหาทฤษฎีในสัปดาห์ถัดไป",
+        opts: [
+          { k: "ก", t: "ก. เพื่อคัดแยกนักศึกษาที่พูดเก่งกับพูดไม่เก่งสำหรับตัดเกรดตั้งแต่ต้นภาคเรียน" },
+          { k: "ข", t: "ข. เพื่อใช้เวลาฝึกปฏิบัติให้ครบ 3 ชั่วโมงตามตารางเรียนเท่านั้น" },
+          { k: "ค", t: "ค. เพื่อให้ได้ข้อมูลพื้นฐานก่อนเรียน (Diagnostic Baseline) และกระตุ้นวงจรการเรียนรู้จากประสบการณ์และสะท้อนคิด" },
+          { k: "ง", t: "ง. เพื่อทดแทนการทำรายงานการศึกษาค้นคว้าในช่วงปลายภาคการศึกษา" }
+        ]
+      }
+    ];
+
+    // ---------- STATE ----------
+    let currentStep = 1;
+    let currentFontSize = 16;
+    let caAnswers = {};
+    let mcqAnswers = {};
+    let selectedVideoFile = null;
+    let videoObjectUrl = null;
+
+    // ---------- FONT SIZE CONTROLS ----------
+    function adjustFontSize(delta) {
+      currentFontSize = Math.min(20, Math.max(14, currentFontSize + delta));
+      document.documentElement.style.fontSize = currentFontSize + "px";
+    }
+
+    // ---------- 4-STEP NAVIGATION ----------
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`step-${i}`);
+        if (panel) panel.classList.toggle("hidden", i !== stepNum);
+      }
+      document.querySelectorAll(".step-tab-btn").forEach(btn => {
+        const isActive = parseInt(btn.dataset.stepTab, 10) === stepNum;
+        btn.className = isActive
+          ? "step-tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-left sm:text-center bg-su-green text-white shadow-sm transition-all"
+          : "step-tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-left sm:text-center bg-transparent text-slate-600 hover:bg-su-bg transition-all";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------- RENDER STEP 1: CA ITEMS ----------
+    function renderCAItems() {
+      const container = document.getElementById("ca-items-container");
+      const labels = ["1 น้อยที่สุด", "2 น้อย", "3 ปานกลาง", "4 มาก", "5 มากที่สุด"];
+      container.innerHTML = caItems.map(item => `
+        <div id="ca-card-${item.id}" class="p-3.5 sm:p-4 rounded-xl border border-su-border bg-su-bg/40 space-y-2.5">
+          <div class="text-sm font-medium text-slate-800">
+            <span class="font-bold text-su-green mr-1">${item.id}.</span>${item.text}
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            ${[1, 2, 3, 4, 5].map(val => `
+              <button type="button" onclick="selectCA(${item.id}, ${val})" data-ca-btn="${item.id}-${val}"
+                class="likert-pill py-2 px-1 rounded-lg border border-su-border bg-white text-xs sm:text-sm text-slate-700 hover:border-su-green text-center">
+                <span class="block font-bold">${val}</span>
+                <span class="hidden sm:block text-[10px] opacity-80">${labels[val - 1].split(" ")[1]}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectCA(itemId, val) {
+      caAnswers[itemId] = val;
+      const card = document.getElementById(`ca-card-${itemId}`);
+      if (card) card.classList.remove("field-error");
+      for (let v = 1; v <= 5; v++) {
+        const btn = document.querySelector(`[data-ca-btn="${itemId}-${v}"]`);
+        if (btn) btn.classList.toggle("selected", v === val);
+      }
+      updateCAScoreUI();
+      saveDraft();
+    }
+
+    function calculateCAScore() {
+      let total = 0;
+      let count = 0;
+      caItems.forEach(item => {
+        const v = caAnswers[item.id];
+        if (v) {
+          total += item.reverse ? (6 - v) : v;
+          count++;
+        }
+      });
+      return { total, count };
+    }
+
+    function updateCAScoreUI() {
+      const { total, count } = calculateCAScore();
+      const badge = document.getElementById("ca-score-badge");
+      const bar = document.getElementById("ca-score-bar");
+      const interp = document.getElementById("ca-interpretation");
+
+      if (count < 10) {
+        badge.textContent = `ตอบแล้ว ${count} / 10 ข้อ`;
+        bar.style.width = `${(count / 10) * 100}%`;
+        bar.className = "h-full bg-su-gold transition-all duration-300";
+        interp.textContent = "กรุณาตอบแบบประเมินให้ครบทั้ง 10 ข้อ เพื่อดูคะแนนรวม (10–50 คะแนน) และคำแปลผล";
+        return;
+      }
+
+      badge.textContent = `คะแนนรวม ${total} / 50`;
+      const pct = Math.round(((total - 10) / 40) * 100);
+      bar.style.width = `${Math.max(8, pct)}%`;
+
+      if (total <= 23) {
+        bar.className = "h-full bg-su-green transition-all duration-300";
+        interp.textContent = "ระดับต่ำ (10–23 คะแนน) — มีความมั่นใจในการสื่อสารดี";
+      } else if (total <= 36) {
+        bar.className = "h-full bg-su-gold transition-all duration-300";
+        interp.textContent = "ระดับปานกลาง (24–36 คะแนน) — มีความตื่นเต้นตามปกติ ฝึกเพิ่มความคล่องแคล่วได้";
+      } else {
+        bar.className = "h-full bg-rose-600 transition-all duration-300";
+        interp.textContent = "ระดับสูง (37–50 คะแนน) — ควรฝึกเสริมความมั่นใจและการเตรียมตัวอย่างเป็นระบบ";
+      }
+    }
+
+    // ---------- STEP 2: 60-SECOND PRACTICE TIMER ----------
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, "0");
+      const secs = (timerSeconds % 60).toString().padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+
+      const pct = Math.min(100, (timerSeconds / 75) * 100);
+      const bar = document.getElementById("timer-progress");
+      const badge = document.getElementById("timer-stage-badge");
+      bar.style.width = `${pct}%`;
+
+      if (timerSeconds <= 15) {
+        badge.textContent = "0–15 วิ: เปิดเรื่องและแนะนำตัว";
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-su-light text-su-green border border-su-green/20";
+        bar.className = "h-full bg-su-green transition-all duration-300";
+      } else if (timerSeconds <= 45) {
+        badge.textContent = "15–45 วิ: แนวคิดการเกษตรและเหตุผล";
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-su-goldLight text-su-gold border border-su-gold/30";
+        bar.className = "h-full bg-su-gold transition-all duration-300";
+      } else if (timerSeconds <= 60) {
+        badge.textContent = "45–60 วิ: เป้าหมายพัฒนาตนเองและกล่าวปิด";
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200";
+        bar.className = "h-full bg-sky-600 transition-all duration-300";
+      } else {
+        badge.textContent = "60–75 วิ: ควรสรุปจบการพูดทันที";
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-300";
+        bar.className = "h-full bg-rose-600 transition-all duration-300";
+      }
+    }
+
+    function togglePracticeTimer() {
+      const btn = document.getElementById("timer-start-btn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "ทำต่อ";
+      } else {
+        btn.textContent = "หยุดชั่วคราว";
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          updateTimerUI();
+        }, 1000);
+      }
+    }
+
+    function resetPracticeTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      document.getElementById("timer-start-btn").textContent = "เริ่มจับเวลา";
+      updateTimerUI();
+    }
+
+    // ---------- STEP 2: VIDEO UPLOAD & DRAG-AND-DROP ----------
+    function setupVideoDropzone() {
+      const dz = document.getElementById("video-dropzone");
+      ["dragenter", "dragover"].forEach(ev => {
+        dz.addEventListener(ev, e => {
+          e.preventDefault();
+          dz.classList.add("border-su-green", "bg-su-light");
+        });
+      });
+      ["dragleave", "drop"].forEach(ev => {
+        dz.addEventListener(ev, e => {
+          e.preventDefault();
+          dz.classList.remove("border-su-green", "bg-su-light");
+        });
+      });
+      dz.addEventListener("drop", e => {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) processVideoFile(files[0]);
+      });
+    }
+
+    function handleVideoSelect(event) {
+      const file = event.target.files[0];
+      if (file) processVideoFile(file);
+    }
+
+    function processVideoFile(file) {
+      if (!file.type.startsWith("video/")) {
+        showMessageModal("ประเภทไฟล์ไม่ถูกต้อง", "กรุณาเลือกไฟล์วิดีโอ (.mp4, .mov, .webm) เท่านั้น");
+        return;
+      }
+      selectedVideoFile = file;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+
+      document.getElementById("video-filename").textContent = file.name;
+      document.getElementById("video-filesize").textContent = `${sizeMB} MB`;
+      document.getElementById("video-preview-box").classList.remove("hidden");
+      document.getElementById("video-upload-section").classList.remove("field-error");
+
+      const warning = document.getElementById("video-size-warning");
+      warning.classList.toggle("hidden", parseFloat(sizeMB) <= MAX_VIDEO_MB);
+
+      if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl);
+      videoObjectUrl = URL.createObjectURL(file);
+      document.getElementById("video-preview-player").src = videoObjectUrl;
+
+      updateOverallProgress();
+    }
+
+    function removeVideoFile() {
+      selectedVideoFile = null;
+      if (videoObjectUrl) {
+        URL.revokeObjectURL(videoObjectUrl);
+        videoObjectUrl = null;
+      }
+      document.getElementById("videoFileInput").value = "";
+      document.getElementById("video-preview-player").src = "";
+      document.getElementById("video-preview-box").classList.add("hidden");
+      document.getElementById("video-size-warning").classList.add("hidden");
+      updateOverallProgress();
+    }
+
+    // ---------- RENDER STEP 4: 8 MCQs ----------
+    function renderMCQs() {
+      const container = document.getElementById("mcq-container");
+      container.innerHTML = mcqItems.map(item => `
+        <div id="mcq-card-${item.id}" class="p-4 rounded-xl border border-su-border bg-su-bg/40 space-y-2.5">
+          <p class="text-sm font-bold text-slate-800">${item.q}</p>
+          <div class="space-y-1.5">
+            ${item.opts.map(opt => `
+              <label class="flex items-start gap-2.5 p-2 rounded-lg bg-white border border-su-border hover:border-su-green cursor-pointer text-sm text-slate-700 transition-colors">
+                <input type="radio" name="mcq_${item.id}" value="${opt.k}" onchange="selectMCQ(${item.id}, '${opt.k}')"
+                  class="mt-1 accent-su-green shrink-0" />
+                <span>${opt.t}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectMCQ(qId, choice) {
+      mcqAnswers[qId] = choice;
+      const card = document.getElementById(`mcq-card-${qId}`);
+      if (card) card.classList.remove("field-error");
+      saveDraft();
+    }
+
+    // ---------- AUTO-SAVE DRAFT & PROGRESS ----------
+    const textFieldIds = [
+      "studentId", "studentName", "studentGroup",
+      "outline1", "outline2", "outline3", "backupVideoUrl",
+      "idpStrengths", "idpImprove", "idpGoal1", "idpGoal2", "idpAction",
+      "q9", "q10"
+    ];
+
+    function saveDraft() {
+      const draft = {
+        fields: {},
+        caAnswers,
+        mcqAnswers,
+        pledge: document.getElementById("integrityPledge").checked
+      };
+      textFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) draft.fields[id] = el.value;
+      });
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        const status = document.getElementById("autosave-status");
+        status.textContent = "บันทึกฉบับร่างอัตโนมัติในเครื่องแล้ว";
+      } catch (e) {}
+      updateOverallProgress();
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (draft.fields) {
+          textFieldIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && typeof draft.fields[id] === "string") el.value = draft.fields[id];
+          });
+        }
+        if (draft.caAnswers) {
+          Object.keys(draft.caAnswers).forEach(k => selectCA(parseInt(k, 10), draft.caAnswers[k]));
+        }
+        if (draft.mcqAnswers) {
+          Object.keys(draft.mcqAnswers).forEach(k => {
+            const val = draft.mcqAnswers[k];
+            mcqAnswers[k] = val;
+            const radio = document.querySelector(`input[name="mcq_${k}"][value="${val}"]`);
+            if (radio) radio.checked = true;
+          });
+        }
+        if (draft.pledge) {
+          document.getElementById("integrityPledge").checked = true;
+        }
+      } catch (e) {}
+      updateOverallProgress();
+    }
+
+    function updateOverallProgress() {
+      let completed = 0;
+      const total = 15; // 2 student info + 1 CA complete + 3 outlines + 1 video/link + 5 IDP + 1 MCQ complete + 2 essays
+      if (document.getElementById("studentId").value.trim()) completed++;
+      if (document.getElementById("studentName").value.trim()) completed++;
+      if (Object.keys(caAnswers).length === 10) completed++;
+      if (document.getElementById("outline1").value.trim()) completed++;
+      if (document.getElementById("outline2").value.trim()) completed++;
+      if (document.getElementById("outline3").value.trim()) completed++;
+      const hasValidVideo = (selectedVideoFile && selectedVideoFile.size <= MAX_VIDEO_MB * 1024 * 1024) || document.getElementById("backupVideoUrl").value.trim();
+      if (hasValidVideo) completed++;
+      if (document.getElementById("idpStrengths").value.trim()) completed++;
+      if (document.getElementById("idpImprove").value.trim()) completed++;
+      if (document.getElementById("idpGoal1").value.trim()) completed++;
+      if (document.getElementById("idpGoal2").value.trim()) completed++;
+      if (document.getElementById("idpAction").value.trim()) completed++;
+      if (Object.keys(mcqAnswers).length === 8) completed++;
+      if (document.getElementById("q9").value.trim()) completed++;
+      if (document.getElementById("q10").value.trim()) completed++;
+
+      const pct = Math.round((completed / total) * 100);
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+      document.getElementById("overall-progress-text").textContent = `ความคืบหน้า ${pct}%`;
+    }
+
+    // ---------- RESET DRAFT ----------
+    function openResetModal() { document.getElementById("reset-modal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.add("hidden"); }
+    function confirmResetDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      textFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = id === "studentGroup" ? "ชั้นปีที่ 2 สาขาวิชาส่งเสริมการเกษตร" : "";
+      });
+      caAnswers = {};
+      mcqAnswers = {};
+      document.getElementById("integrityPledge").checked = false;
+      removeVideoFile();
+      renderCAItems();
+      renderMCQs();
+      updateCAScoreUI();
+      updateOverallProgress();
+      closeResetModal();
+      goToStep(1);
+    }
+
+    // ---------- VALIDATION & SUBMISSION ----------
+    function clearAllErrors() {
+      document.querySelectorAll(".field-error").forEach(el => el.classList.remove("field-error"));
+    }
+
+    function flagError(elementId, stepNum, message) {
+      goToStep(stepNum);
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.classList.add("field-error");
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (typeof el.focus === "function") el.focus();
+        }, 120);
+      }
+      showMessageModal("กรุณากรอกข้อมูลให้ครบถ้วน", message);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = err => reject(err);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSubmitWorksheet() {
+      clearAllErrors();
+
+      // 1. Student Info
+      const studentId = document.getElementById("studentId").value.trim();
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentGroup = document.getElementById("studentGroup").value.trim();
+      if (!studentId) return flagError("studentId", currentStep, "กรุณากรอกรหัสนักศึกษาในกรอบข้อมูลนักศึกษาด้านบน");
+      if (!studentName) return flagError("studentName", currentStep, "กรุณากรอกชื่อ–สกุลในกรอบข้อมูลนักศึกษาด้านบน");
+
+      // 2. Step 1: 10 CA Items
+      for (const item of caItems) {
+        if (!caAnswers[item.id]) {
+          return flagError(`ca-card-${item.id}`, 1, `กรุณาทำแบบประเมินตนเอง (ใบกิจกรรมที่ 1.1) ข้อที่ ${item.id} ให้ครบถ้วน`);
+        }
+      }
+
+      // 3. Step 2: Outlines & Video
+      if (!document.getElementById("outline1").value.trim()) return flagError("outline1", 2, "กรุณาร่างโครงร่างบทพูดส่วนที่ 1 (ใบกิจกรรมที่ 1.2)");
+      if (!document.getElementById("outline2").value.trim()) return flagError("outline2", 2, "กรุณาร่างโครงร่างบทพูดส่วนที่ 2 (ใบกิจกรรมที่ 1.2)");
+      if (!document.getElementById("outline3").value.trim()) return flagError("outline3", 2, "กรุณาร่างโครงร่างบทพูดส่วนที่ 3 (ใบกิจกรรมที่ 1.2)");
+
+      const backupUrl = document.getElementById("backupVideoUrl").value.trim();
+      const hasFile = !!selectedVideoFile;
+      const isFileTooBig = hasFile && selectedVideoFile.size > MAX_VIDEO_MB * 1024 * 1024;
+
+      if (!hasFile && !backupUrl) {
+        return flagError("video-upload-section", 2, "กรุณาแนบไฟล์วิดีโอการพูด 60 วินาที หรือวางลิงก์วิดีโอสำรองจาก Google Drive / YouTube");
+      }
+      if (isFileTooBig && !backupUrl) {
+        return flagError("video-upload-section", 2, "ไฟล์วิดีโอมีขนาดใหญ่กว่า 25 MB กรุณาลดขนาดไฟล์หรือวางลิงก์วิดีโอสำรองในช่องด้านล่าง");
+      }
+
+      // 4. Step 3: IDP
+      if (!document.getElementById("idpStrengths").value.trim()) return flagError("idpStrengths", 3, "กรุณากรอกจุดแข็งของฉัน (ใบกิจกรรมที่ 1.3 ข้อ 1)");
+      if (!document.getElementById("idpImprove").value.trim()) return flagError("idpImprove", 3, "กรุณากรอกจุดที่ต้องการปรับปรุงพัฒนา (ใบกิจกรรมที่ 1.3 ข้อ 2)");
+      if (!document.getElementById("idpGoal1").value.trim()) return flagError("idpGoal1", 3, "กรุณากรอกเป้าหมายพัฒนาตนเองข้อที่ 1 (ใบกิจกรรมที่ 1.3 ข้อ 3)");
+      if (!document.getElementById("idpGoal2").value.trim()) return flagError("idpGoal2", 3, "กรุณากรอกเป้าหมายพัฒนาตนเองข้อที่ 2 (ใบกิจกรรมที่ 1.3 ข้อ 3)");
+      if (!document.getElementById("idpAction").value.trim()) return flagError("idpAction", 3, "กรุณากรอกแนวทางฝึกฝนด้วยตนเอง (ใบกิจกรรมที่ 1.3 ข้อ 4)");
+
+      // 5. Step 4: 8 MCQs, Q9, Q10, Pledge
+      for (const item of mcqItems) {
+        if (!mcqAnswers[item.id]) {
+          return flagError(`mcq-card-${item.id}`, 4, `กรุณาตอบแบบทดสอบปรนัยข้อที่ ${item.id} ให้ครบถ้วน`);
+        }
+      }
+      if (!document.getElementById("q9").value.trim()) return flagError("q9", 4, "กรุณาตอบแบบทดสอบอัตนัยข้อที่ 9");
+      if (!document.getElementById("q10").value.trim()) return flagError("q10", 4, "กรุณาตอบแบบทดสอบอัตนัยข้อที่ 10");
+      if (!document.getElementById("integrityPledge").checked) {
+        return flagError("pledge-box", 4, "กรุณาติ๊กยืนยันคำรับรองความซื่อสัตย์ทางวิชาการก่อนส่งใบงาน");
+      }
+
+      // Check if GOOGLE_SCRIPT_URL is still placeholder (Demo Mode)
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT")) {
+        showMessageModal(
+          "โหมดทดลองใช้งาน (Preview / Demo Mode)",
+          `<p>แบบฟอร์มตรวจสอบข้อมูลครบถ้วนพร้อมส่งแล้วครับ แต่ขณะนี้ยังไม่ได้เชื่อมต่อลิงก์ <strong>Google Apps Script Web App URL</strong> ของอาจารย์ในไฟล์ <code>worksheet-week1.html</code></p>
+           <p class="text-xs text-slate-500">สำหรับอาจารย์: ให้นำ Web App URL มาวางแทนที่ตัวแปร <code>GOOGLE_SCRIPT_URL</code> ที่บรรทัดบนสุดของส่วน &lt;script&gt; เพื่อเปิดรับคำตอบและวิดีโอเข้า Google Drive (katayateacher@gmail.com)</p>`,
+          true
+        );
+        return;
+      }
+
+      // Prepare Payload & Upload
+      const loadingModal = document.getElementById("loading-modal");
+      loadingModal.classList.remove("hidden");
+
+      try {
+        let videoBase64 = "";
+        let videoMimeType = "";
+        let videoFileName = "";
+
+        if (hasFile && !isFileTooBig) {
+          videoBase64 = await fileToBase64(selectedVideoFile);
+          videoMimeType = selectedVideoFile.type || "video/mp4";
+          videoFileName = selectedVideoFile.name;
+        }
+
+        const { total: caTotal } = calculateCAScore();
+        const payload = {
+          courseCode: "713221-167",
+          week: 1,
+          studentId,
+          studentName,
+          studentGroup,
+          caAnswers,
+          caTotal,
+          outline1: document.getElementById("outline1").value.trim(),
+          outline2: document.getElementById("outline2").value.trim(),
+          outline3: document.getElementById("outline3").value.trim(),
+          backupVideoUrl: backupUrl,
+          videoBase64,
+          videoMimeType,
+          videoFileName,
+          idpStrengths: document.getElementById("idpStrengths").value.trim(),
+          idpImprove: document.getElementById("idpImprove").value.trim(),
+          idpGoal1: document.getElementById("idpGoal1").value.trim(),
+          idpGoal2: document.getElementById("idpGoal2").value.trim(),
+          idpAction: document.getElementById("idpAction").value.trim(),
+          mcqAnswers,
+          q9: document.getElementById("q9").value.trim(),
+          q10: document.getElementById("q10").value.trim(),
+          integrityPledge: true
+        };
+
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        loadingModal.classList.add("hidden");
+
+        if (result && result.status === "success") {
+          document.getElementById("rc-id").textContent = studentId;
+          document.getElementById("rc-name").textContent = studentName;
+          document.getElementById("rc-time").textContent = result.timestamp || new Date().toLocaleString("th-TH");
+          document.getElementById("rc-code").textContent = result.submissionCode || "SU-W1-OK";
+          document.getElementById("rc-video").textContent = result.videoUrl
+            ? "อัปโหลดเข้า Google Drive สำเร็จ"
+            : (backupUrl ? "แนบลิงก์วิดีโอสำรองสำเร็จ" : "บันทึกแล้ว");
+
+          const receipt = document.getElementById("receipt-card");
+          receipt.classList.remove("hidden");
+          receipt.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          showMessageModal("เกิดข้อผิดพลาดในการส่งงาน", (result && result.message) || "ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
+        }
+      } catch (err) {
+        loadingModal.classList.add("hidden");
+        showMessageModal("ไม่สามารถเชื่อมต่อระบบได้", "เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองกดส่งใหม่อีกครั้งครับ");
+      }
+    }
+
+    // ---------- PDPA-SAFE STATUS CHECK MODAL ----------
+    function openStatusModal() {
+      const prefill = document.getElementById("studentId").value.trim();
+      if (prefill) document.getElementById("checkStudentId").value = prefill;
+      document.getElementById("status-result").classList.add("hidden");
+      document.getElementById("status-modal").classList.remove("hidden");
+    }
+    function closeStatusModal() {
+      document.getElementById("status-modal").classList.add("hidden");
+    }
+
+    async function performStatusCheck() {
+      const id = document.getElementById("checkStudentId").value.trim();
+      const box = document.getElementById("status-result");
+      if (!id) {
+        box.className = "p-3.5 rounded-xl text-sm border bg-rose-50 border-rose-200 text-rose-800";
+        box.textContent = "กรุณากรอกรหัสนักศึกษาที่ต้องการตรวจสอบ";
+        box.classList.remove("hidden");
+        return;
+      }
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT")) {
+        box.className = "p-3.5 rounded-xl text-sm border bg-su-goldLight border-su-gold/40 text-slate-800";
+        box.textContent = "ระบบอยู่ในโหมดทดลอง (ยังไม่ได้เชื่อมต่อ Google Apps Script URL ของอาจารย์)";
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.className = "p-3.5 rounded-xl text-sm border bg-slate-50 border-slate-200 text-slate-600";
+      box.textContent = "กำลังตรวจสอบข้อมูล...";
+      box.classList.remove("hidden");
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=check&studentId=${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (data && data.submitted) {
+          box.className = "p-3.5 rounded-xl text-sm border bg-su-light border-su-green/30 text-su-deep space-y-1";
+          box.innerHTML = `
+            <div class="font-bold">✓ พบข้อมูลการส่งงานในระบบแล้ว</div>
+            <div><strong>รหัสนักศึกษา:</strong> ${id}</div>
+            <div><strong>ส่งล่าสุดเมื่อ:</strong> ${data.timestamp || "-"}</div>
+            <div><strong>สถานะวิดีโอ:</strong> ${data.hasVideo ? "ได้รับวิดีโอเรียบร้อยแล้ว" : "ยังไม่พบไฟล์วิดีโอ"}</div>
+          `;
+        } else {
+          box.className = "p-3.5 rounded-xl text-sm border bg-amber-50 border-amber-300 text-amber-900";
+          box.textContent = `ยังไม่พบประวัติการส่งใบงานบทที่ 1 ของรหัสนักศึกษา ${id}`;
+        }
+      } catch (e) {
+        box.className = "p-3.5 rounded-xl text-sm border bg-rose-50 border-rose-200 text-rose-800";
+        box.textContent = "ไม่สามารถตรวจสอบสถานะได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง";
+      }
+    }
+
+    // ---------- MESSAGE MODAL ----------
+    function showMessageModal(title, htmlBody, includePrintBtn = false) {
+      document.getElementById("msg-modal-title").textContent = title;
+      document.getElementById("msg-modal-body").innerHTML = htmlBody;
+      const actions = document.getElementById("msg-modal-actions");
+      actions.innerHTML = includePrintBtn
+        ? `<button type="button" onclick="window.print()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">พิมพ์ / บันทึก PDF</button>
+           <button type="button" onclick="closeMessageModal()" class="px-4 py-2 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold">ตกลง</button>`
+        : `<button type="button" onclick="closeMessageModal()" class="px-4 py-2 rounded-lg bg-su-green hover:bg-su-deep text-white text-sm font-bold">ตกลง</button>`;
+      document.getElementById("message-modal").classList.remove("hidden");
+    }
+    function closeMessageModal() {
+      document.getElementById("message-modal").classList.add("hidden");
+    }
+
+    // ---------- INITIALIZE ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCAItems();
+      renderMCQs();
+      setupVideoDropzone();
+      loadDraft();
+      goToStep(1);
+      updateTimerUI();
+
+      // Attach auto-save listeners
+      textFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            el.classList.remove("field-error");
+            saveDraft();
+          });
+        }
+      });
+      document.getElementById("integrityPledge").addEventListener("change", () => {
+        document.getElementById("pledge-box").classList.remove("field-error");
+        saveDraft();
+      });
+    });
+  </script>
+</body>
+</html>
